@@ -14,43 +14,37 @@ jobs:
       - name: Checkout Task Tracker code
         uses: actions/checkout@v4
 
-      - name: Set up Node.js for Task Tracker
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '18'
-          cache: 'npm'
-          cache-dependency-path: |
-            backend/package-lock.json
-            frontend/package-lock.json
 
-      - name: Install Task Tracker backend dependencies
+      - name: Install backend dependencies
         run: |
           cd backend
           npm ci
 
-      - name: Install Task Tracker frontend dependencies
+      - name: Install frontend dependencies
         run: |
           cd frontend
           npm ci
 
-      - name: Test Task Tracker API
+      - name: Run backend tests
         run: |
           cd backend
           npm test -- --forceExit
 
-      - name: Test Task Tracker frontend
+      - name: Run frontend tests
         run: |
           cd frontend
           npm test -- --run
 
-      - name: Build Task Tracker backend Docker image
-        if: success()
+      - name: Build backend Docker image
         run: |
           cd backend
           docker build -t task-backend .
 
-      - name: Build Task Tracker frontend Docker image
-        if: success()
+      - name: Build frontend Docker image
         run: |
           cd frontend
           docker build -t task-frontend .
