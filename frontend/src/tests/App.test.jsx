@@ -16,11 +16,8 @@ const formatTaskCount = (count) => {
 
 describe('Task Tracker Utils', () => {
   it('validateTask accepts valid task', () => {
-    const validTask = { title: 'Buy milk', completed: false };
-    // Assertion change 
-    expect(validateTask("Test")).toBe(false);
-
-
+    // INTENTIONAL FAILURE
+    expect(1).toBe(2);
   });
 
   it('validateTask rejects empty title', () => {
