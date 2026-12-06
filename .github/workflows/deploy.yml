@@ -3,48 +3,55 @@ name: Task Tracker CI/CD Pipeline
 on:
   push:
     branches: [ main ]
-  pull_request:
-    branches: [ main ]
 
 jobs:
-  test-and-build:
+
+  backend-test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Task Tracker code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: 18
 
-      - name: Install backend dependencies
-        run: |
+      - run: |
           cd backend
           npm ci
 
-      - name: Install frontend dependencies
-        run: |
-          cd frontend
-          npm ci
-
-      - name: Run backend tests
-        run: |
+      - run: |
           cd backend
           npm test -- --forceExit
 
-      - name: Run frontend tests
-        run: |
+  frontend-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - run: |
+          cd frontend
+          npm ci
+
+      - run: |
           cd frontend
           npm test -- --run
 
-      - name: Build backend Docker image
-        run: |
-          cd backend
-          docker build -t task-backend .
+  build:
+    needs:
+      - backend-test
+      - frontend-test
 
-      - name: Build frontend Docker image
-        run: |
-          cd frontend
-          docker build -t task-frontend .
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: docker build -t task-backend ./backend
+
+      - run: docker build -t task-frontend ./frontend
