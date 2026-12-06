@@ -16,8 +16,8 @@ const formatTaskCount = (count) => {
 
 describe('Task Tracker Utils', () => {
   it('validateTask accepts valid task', () => {
-    // INTENTIONAL FAILURE
-    expect(1).toBe(2);
+    const validTask = { title: 'Buy milk', completed: false };
+    expect(validateTask(validTask)).toBe(true);
   });
 
   it('validateTask rejects empty title', () => {
